@@ -1,0 +1,52 @@
+.portfolio-team {
+  --team-gap: clamp(1rem, 3vw, 2.25rem);
+  --team-pad: clamp(1.2rem, 3vw, 2rem);
+  scroll-margin-top: 112px;
+  color: var(--team-ink);
+  background: var(--team-surface);
+  padding: clamp(3.5rem, 7vw, 7.25rem) 0;
+}
+#teams > .portfolio-team { margin-top: var(--team-gap); padding-block: clamp(2.75rem, 5vw, 4.5rem); }
+.portfolio-team *, .portfolio-team *::before, .portfolio-team *::after { box-sizing: border-box; }
+.portfolio-team-inner { width: min(1180px, calc(100% - 2 * clamp(1.25rem, 4vw, 3.5rem))); margin-inline: auto; min-width: 0; }
+.portfolio-team .portfolio-team-intro { max-width: 46rem; margin: 0 0 clamp(2rem, 5vw, 3.75rem); }
+.portfolio-team .portfolio-team-location, .portfolio-team .portfolio-team-role { color: var(--team-accent); font-weight: 700; line-height: 1.35; }
+.portfolio-team .portfolio-team-location { font-size: .76rem; letter-spacing: .11em; text-transform: uppercase; margin: 0 0 .8rem; }
+.portfolio-team .portfolio-team-heading { font-family: var(--team-head); font-size: clamp(2.6rem, 5.3vw, 5rem); line-height: .98; font-weight: 500; letter-spacing: -.042em; text-wrap: balance; margin: 0 0 1.15rem; color: inherit; }
+.portfolio-team .portfolio-team-intro > p:last-child { font-size: clamp(1rem, 2vw, 1.2rem); color: var(--team-muted); max-width: 58ch; margin: 0; line-height: 1.65; }
+.portfolio-team .portfolio-team-profiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--team-gap); margin: 0; padding: 0; list-style: none; }
+.portfolio-team .portfolio-team-profiles > li { min-width: 0; display: flex; }
+.portfolio-team .portfolio-team-profile {
+  width: 100%; min-width: 0; position: relative; display: flex; flex-direction: column;
+  background: var(--team-card); color: var(--team-ink);
+  border: 1px solid var(--team-line); border-radius: var(--team-radius, 0); overflow: hidden;
+  transition: background-color 240ms ease, border-color 240ms ease, box-shadow 280ms ease, transform 260ms ease;
+}
+.portfolio-team .portfolio-team-photo { position: relative; aspect-ratio: 6 / 7; background-color: var(--team-line); overflow: hidden; margin: 0; }
+.portfolio-team .portfolio-team-photo img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 22%; transition: transform 400ms ease, filter 330ms ease; }
+.portfolio-team .portfolio-team-copy { padding: var(--team-pad); min-width: 0; }
+.portfolio-team .portfolio-team-copy h3 { color: inherit; font-family: var(--team-head); font-weight: 500; font-size: clamp(1.6rem, 3vw, 2.4rem); line-height: 1.07; letter-spacing: -.025em; margin: 0 0 .55rem; overflow-wrap: anywhere; }
+.portfolio-team .portfolio-team-copy p { color: var(--team-muted); margin: 0; font-size: .96rem; line-height: 1.6; }
+.portfolio-team .portfolio-team-copy .portfolio-team-role { color: var(--team-accent); font-size: .83rem; margin: 0 0 1rem; }
+.portfolio-team .portfolio-team-note { color: var(--team-muted); margin: 1.4rem 0 0; font-size: .82rem; }
+.portfolio-team .portfolio-team-page-link { margin: 1.6rem 0 0; }
+.portfolio-team .portfolio-team-page-link a { display: inline-flex; align-items: center; gap: .55rem; min-height: 44px; color: var(--team-accent); font-weight: 700; text-decoration: underline; text-underline-offset: .28em; }
+.portfolio-team .portfolio-team-page-link a:focus-visible { outline: 2px solid currentColor; outline-offset: 5px; }
+.portfolio-team .portfolio-team-page-link span { transition: transform 180ms ease; }
+.portfolio-team .portfolio-team-page-link a:is(:hover,:focus-visible) span { transform: translate(.18em,-.16em); }
+@media (max-width: 700px) {
+  .portfolio-team .portfolio-team-profiles { grid-template-columns: 1fr; }
+  .portfolio-team .portfolio-team-photo { aspect-ratio: 6 / 5; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .portfolio-team .portfolio-team-profile,
+  .portfolio-team .portfolio-team-photo img,
+  .portfolio-team .portfolio-team-page-link span { transition: none; transform: none !important; }
+}
+
+.team-wardrelay { --team-surface:#e9f0e6; --team-card:#f9fbf7; --team-ink:#102e28; --team-muted:#38574d; --team-accent:#215f52; --team-line:#b5c8b9; --team-head:inherit; --team-radius: 3px; }
+.team-wardrelay .portfolio-team-profile { border-bottom-width:4px; }
+.team-wardrelay .portfolio-team-photo { aspect-ratio: 5 / 6; }
+@media (hover:hover) and (pointer:fine) {
+  .team-wardrelay .portfolio-team-profile:hover { border-bottom-color:#1d725d; transform:translateY(-4px); box-shadow:0 14px 25px #153c2c18; }
+}
